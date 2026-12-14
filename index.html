@@ -1,1 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrei Russel Ismael | Mechanical Engineering</title>
+<meta name="description" content="Mechanical engineering research by Andrei Russel Ismael. Experiments and simulations in soft robotics, medical devices and mechanical metamaterials.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top">
+<div class="page">
+<header>
+  <a href="#top" class="brand">Andrei Russel Ismael</a>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#publications">Publications</a>
+        <a class="cv" href="assets/Andrei-Russel-Ismael-CV.pdf" target="_blank" rel="noopener">CV</a></nav>
+</header>
+<main>
+  <!-- ABOUT. Edit the text in the paragraphs below. Keep the HTML tags in place. -->
+  <section id="about" aria-labelledby="name">
+    <button class="feature" data-project="adhesion" aria-label="Play the 3D underwater adhesion simulation" title="View underwater adhesion simulation">
+      <img src="assets/feature.jpg" alt="Isometric simulation of a folded adhesive in water">
+    </button>
+    <div>
+      <p class="role">Mechanical engineering researcher</p>
+      <h1 id="name">Andrei Russel Ismael</h1>
+      <p class="intro">I design soft devices that grip, bend and expand inside the body. At Harvard University, I work with Shriya Srinivasan on an ingestible device to study how the gut senses stretch.</p>
+      <p class="background">I earned my BEng in Mechanical Engineering at McGill University. Before graduating, I worked on underwater adhesion and drug delivery with Giovanni Traverso’s group at Harvard Medical School and MIT.</p>
+      <div class="links">
+        <a href="mailto:andreirussel_ismael@seas.harvard.edu">andreirussel_ismael@seas.harvard.edu</a>
+        <a class="cv" href="assets/Andrei-Russel-Ismael-CV.pdf" target="_blank" rel="noopener">CV</a>
+        <a href="https://orcid.org/0009-0003-0070-9327" target="_blank" rel="noopener">ORCID</a>
+      </div>
+    </div>
+  </section>
+  <!-- PROJECTS. Each article contains one title, date and description. -->
+  <section id="projects" aria-labelledby="pt">
+    <div class="titlebar"><h2 id="pt">Selected projects</h2><p>Experiments and simulations</p></div>
+
+    <span hidden id="gallery-label">Open gallery for</span>
+    <!-- INGESTIBLE -->
+    <article id="ingestible">
+      <button class="cover" data-project="ingestible" data-index="1" aria-labelledby="gallery-label ingestible-title">
+        <img src="assets/electrodes.jpg" alt="Labelled photograph of the electrophysiology setup with reference and recording electrodes">
+        <span class="magnify" aria-hidden="true"></span>
+      </button>
+      <div>
+        <p class="meta">Harvard University <span>·</span> Jun 2026 – present</p>
+        <h3 id="ingestible-title">A self-deploying device for the gut</h3>
+        <p>I’m studying how the gut senses stretch. I designed six expandable structures and modelled the strain they produce. The designs reached about 70% expansion. My current work looks at how tissue responds to different probe shapes.</p>
+        <div class="links"><button data-project="ingestible" data-index="1">Setup photo</button><button data-project="ingestible">Probe simulation</button></div>
+      </div>
+    </article>
+
+    <!-- MIDSOLE -->
+    <article id="midsole">
+      <button class="cover" data-project="midsole" data-index="0" aria-labelledby="gallery-label midsole-title">
+        <img src="assets/test.jpg" alt="A printed midsole unit cell held between two compression plates">
+        <span class="play" aria-hidden="true"></span>
+      </button>
+      <div>
+        <p class="meta">McGill University <span>·</span> Sep 2024 – Dec 2025</p>
+        <h3 id="midsole-title">Reprogrammable shoe midsole</h3>
+        <p>I simulated more than 30 designs for the repeating cells in a shoe midsole. Of those, 27 could hold two stable shapes. The length and angle of each cell’s wings had the strongest influence on whether it could switch between them.</p>
+        <div class="links"><button data-project="midsole" data-index="3">View still</button><button data-project="midsole">3 videos</button></div>
+      </div>
+    </article>
+
+    <!-- ADHESION -->
+    <article id="adhesion">
+      <button class="cover" data-project="adhesion" data-index="0" aria-labelledby="gallery-label adhesion-title">
+        <img src="assets/grip.jpg" alt="Cross-section of an adhesive device in contact with a soft surface">
+        <span class="play" aria-hidden="true"></span>
+      </button>
+      <div>
+        <p class="meta">Harvard Medical School &amp; MIT <span>·</span> Aug 2023 – Dec 2024</p>
+        <h3 id="adhesion-title">Underwater adhesion on soft tissue</h3>
+        <p>How does a device grip a wet, flexible surface? I modelled three designs in Abaqus to study how the ridges of a remora-inspired device displace water and create suction.</p>
+        <div class="links"><button data-project="adhesion" data-index="3">View still</button><button data-project="adhesion">3 videos</button><a href="https://doi.org/10.1038/s41586-025-09304-4" target="_blank" rel="noopener">Read the paper</a></div>
+      </div>
+    </article>
+
+    <!-- NEEDLE -->
+    <article id="needle">
+      <button class="cover" data-project="needle" data-index="0" aria-labelledby="gallery-label needle-title">
+        <img src="assets/flow.jpg" alt="Two meshed particles inside a simulated steel needle">
+        <span class="play" aria-hidden="true"></span>
+      </button>
+      <div>
+        <p class="meta">Harvard Medical School &amp; MIT <span>·</span> Nov 2023 – Nov 2024</p>
+        <h3 id="needle-title">Adaptive needles for cell delivery</h3>
+        <p>I compared liquid gallium and steel needles in a fluid–structure simulation. Across the payload sizes I tested, the model predicted a 59.4% reduction in peak stress with the adaptive needle.</p>
+        <div class="links"><button data-project="needle" data-index="2">View still</button><button data-project="needle">2 videos</button></div>
+      </div>
+    </article>
+
+    <!-- SYRINGE -->
+    <article id="syringe">
+      <button class="cover" data-project="syringe" data-index="0" aria-labelledby="gallery-label syringe-title">
+        <img src="assets/rig.jpg" alt="Syringe mounted on a motorized laboratory test stand">
+        <span class="play" aria-hidden="true"></span>
+      </button>
+      <div>
+        <p class="meta">Harvard Medical School &amp; MIT <span>·</span> Feb – Aug 2024</p>
+        <h3 id="syringe-title">Motor-driven syringe test rig</h3>
+        <p>I built a test rig to measure how fluid and needle size affect injection flow. I designed a dozen syringe grips and used a LabVIEW-controlled motor to apply force. Across the fluids and gauges we tested, flow levelled off above 15 N.</p>
+        <div class="links"><button data-project="syringe" data-index="2">View still</button><button data-project="syringe">2 videos</button></div>
+      </div>
+    </article>
+  </section>
+  <!-- PUBLICATIONS. Change the paper details and links below. -->
+  <section id="publications" aria-labelledby="pub">
+    <div class="titlebar"><h2 id="pub">Publications</h2></div>
+    <div class="paper">
+      <p class="meta">Manuscript under review</p>
+      <h3>A Serpentes-inspired adaptive needle for stress-minimized delivery of complex therapeutics</h3>
+      <p>Y.-G. Park, J. S. Lee, Z. Kang, … <strong>A. R. Ismael</strong>, et al.</p>
+    </div>
+    <div class="paper">
+      <p class="meta">Nature <span>·</span> 2025</p>
+      <h3><a href="https://doi.org/10.1038/s41586-025-09304-4" target="_blank" rel="noopener">Mechanical underwater adhesive devices for soft substrates</a></h3>
+      <p>Z. Kang, J. A. Gomez, A. M. Ross, … <strong>A. R. Ismael</strong>, et al.</p>
+    </div>
+  </section>
+</main>
+<footer><span>© Andrei Russel Ismael</span><a href="#top">Back to top</a></footer>
+</div>
+<dialog aria-labelledby="gallery-title">
+  <div class="topline"><h2 id="gallery-title"></h2><button type="button" class="close" aria-label="Close gallery" autofocus>×</button></div>
+  <div class="stage"></div>
+  <div class="choices" role="group" aria-label="Choose media"></div>
+  <p id="caption" aria-live="polite"></p>
+</dialog>
+<script src="assets/gallery.js"></script>
+</body>
+</html>
 
