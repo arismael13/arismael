@@ -195,6 +195,25 @@ article:last-child,.paper:last-child { padding-bottom: 3px; }
   transform: rotate(45deg);
 }
 .cover:hover .play,.cover:hover .magnify { background: var(--link); }
+/* Compact project rows. Covers and titles open the same gallery. */
+#projects article { align-items: center; grid-template-columns: 23% 1fr; padding-block: 21px; }
+#projects .cover { margin-top: 0; aspect-ratio: 1.65; }
+#projects h3 { margin: 6px 0 0; line-height: 1.3; text-wrap: balance; }
+#projects h3 button { color: inherit; font: inherit; letter-spacing: inherit; text-align: left; }
+#projects article:has(.cover:hover) h3 button { text-decoration: underline; }
+#midsole .cover img { object-position: 50% 48%; }
+#projects #sure .cover { background: #edf3f9; aspect-ratio: 1.28; }
+#sure .cover img { object-fit: contain; }
+.poster-summary { margin-top: 9px; }
+@media(max-width:670px) {
+  #projects article { display: grid; grid-template-columns: 31% minmax(0,1fr); gap: 14px; padding-block: 18px; }
+  #projects h3 { font-size: 1.06rem; }
+  #projects .meta { font-size: .81rem; }
+  #projects .cover,#projects #sure .cover { aspect-ratio: 1; margin: 0; }
+  #projects .play,#projects .magnify { transform: scale(.8); transform-origin: bottom left; bottom: 5px; left: 5px; }
+  #projects #sure { align-items: start; }
+  #sure .poster-summary { font-size: .93rem; }
+}
 /* Project comparisons */
 .comparison { width: 100%; min-width: 0; max-width: calc(220cqh - 72px); padding: 16px 24px; margin: auto; }
 .comparison figure { margin: 0; min-width: 0; }
@@ -218,6 +237,28 @@ article:last-child,.paper:last-child { padding-bottom: 3px; }
 }
 .detail:hover,.detail:focus-visible { box-shadow: 0 0 0 2px var(--link); }
 .detail img { display: block; width: 100%; height: auto; }
+.comparison .plot-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.comparison:has(.plot-pair) { max-width: min(100%,calc(176cqh - 212px)); }
+.comparison .overview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto 12px;
+  background: transparent;
+  box-shadow: none;
+  font-size: .94rem;
+  padding: 3px 6px;
+}
+.overview img[hidden] { display: none; }
+.overview svg { width: 17px; height: 17px; }
+.comparison:has(.plot-pair > :last-child:nth-child(2)) { max-width: 100%; }
+.plot-pair .detail { width: 100%; }
+.plot-pair figcaption { justify-content: center; }
+@media(max-width:670px) {
+  .comparison .plot-pair { gap: 12px 8px; }
+  .comparison:has(.plot-pair) { max-width: 100%; }
+  .plot-pair figcaption { font-size: .79rem; text-align: center; }
+}
 .contact { border-collapse: collapse; width: 100%; table-layout: fixed; }
 .contact thead th { background: var(--ink); color: white; padding: 8px 0; }
 .contact thead th:first-of-type { border-radius: 8px 0 0 8px; border-right: 1px solid #ffffff50; }
@@ -240,11 +281,38 @@ article:last-child,.paper:last-child { padding-bottom: 3px; }
 .casing-views .grip { grid-row: span 2; display: flex; flex-direction: column; }
 .grip .detail { display: grid; align-items: center; flex: 1; }
 .stage:has(img) { background: #f4f7fb; }
-#caption a,#caption button { display: inline-block; text-decoration: underline; margin-right: 6px; }
-.paper { padding-block: 23px; }
+#caption a { display: inline-block; text-decoration: underline; margin-right: 6px; }
+.paper {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  column-gap: 30px;
+  padding-block: 23px;
+}
 .paper h3 { font-size: 1.18rem; line-height: 1.4; }
 .paper h3 a { color: var(--ink); }
-.paper p:last-child { font-size: .96rem; color: var(--sub); }
+.paper p:last-of-type { font-size: .96rem; color: var(--sub); }
+.paper .project-link {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 15px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: white;
+  font-size: .9rem;
+  text-decoration: none;
+}
+.project-link:hover { background: var(--link); }
+#projects article:target { border-top-color: var(--link); }
+@media (max-width: 670px) {
+  .paper { display: block; }
+  .paper .project-link { margin-top: 14px; }
+}
+@media print { .paper .project-link { display: none; } }
 strong { color: var(--ink); font-weight: 620; }
 footer { padding: 25px 0 38px; }
 
@@ -274,6 +342,31 @@ body:has(dialog[open]) { overflow: hidden; }
   font-weight: 400;
 }
 .close:hover { text-decoration: none; background: #dbe2ea; }
+/* Full images open above the gallery without changing the current slide. */
+#image-preview { width: min(1200px,96vw); max-height: 96dvh; }
+#image-preview::backdrop { background: rgba(4,15,34,.83); }
+#image-preview .topline h2 { font-size: 1.06rem; }
+#image-preview[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#image-preview .topline { flex: none; }
+#preview-scroll {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #f4f7fb;
+}
+#zoom-image { display: block; width: 100%; cursor: zoom-in; margin: auto; }
+#zoom-image:focus-visible { outline-offset: -4px; }
+#preview-image { display: block; width: 100%; max-height: 71dvh; object-fit: contain; }
+#image-preview.poster #preview-image, #zoom-image.expanded #preview-image { max-height: none; }
+#zoom-image.expanded { cursor: zoom-out; }
+#preview-caption { padding: 12px clamp(14px,3vw,24px) 16px; font-size: .93rem; flex: none; }
+.still { display: block; width: 100%; height: 100%; position: relative; cursor: zoom-in; }
+.still:focus-visible { outline-offset: -4px; }
+.still img { width: 100%; height: 100%; display: block; object-fit: contain; }
 .stage {
   height: clamp(240px,55dvh,594px);
   display: flex;
@@ -281,7 +374,7 @@ body:has(dialog[open]) { overflow: hidden; }
   container-type: size;
   background: #061631;
 }
-.stage>img,.stage>video { width: 100%; height: 100%; object-fit: contain; min-height: 0; min-width: 0; }
+.stage>video { width: 100%; height: 100%; object-fit: contain; min-height: 0; min-width: 0; }
 .gallery-nav,.gallery-position { display: flex; align-items: center; justify-content: center; gap: 14px; }
 .gallery-nav { padding: 16px 24px 12px; }
 .gallery-nav button {
@@ -396,12 +489,12 @@ body:has(dialog[open]) { overflow: hidden; }
   <section id="about" aria-labelledby="name">
     <img class="feature" src="assets/Russel%20Ismael%202.jpg" alt="Russel Ismael" style="padding: 0;">
     <div>
-      <p class="role">Mechanical Design Researcher</p>
+      <p class="role">Adaptive Design Researcher</p>
       <h1 id="name">Russel Ismael</h1>
       <div class="intro">
-        <p>I am a Fellow in Bioengineering at Harvard University under Prof. <a href="https://bioniclab.seas.harvard.edu/" style="color: white;">Shriya Srinivasan</a>'s direction. In her lab, I am designing passive neuromodulative devices in the gut-brain axis.</p>
+        <p>I am currently a Fellow in Bioengineering at Harvard University under Prof. <a href="https://bioniclab.seas.harvard.edu/" style="color: white;">Shriya Srinivasan</a>'s direction. In her lab, I am designing passive neuromodulative devices for the gut-brain axis.</p>
         <p>I studied Mechanical Engineering at McGill University, where I worked with Prof. <a href="https://super-centre.com/" style="color: white;">Amir Hooshiar</a> as a Capstone student helping design a soft, portable robot for ENT surgery.</p>
-        <p>I also learned mechanical metamaterial design from Prof. <a href="https://pasinigroup.mcgill.ca/" style="color: white;">Damiano Pasini</a>.</p>
+        <p>Under Prof. <a href="https://pasinigroup.mcgill.ca/" style="color: white;">Damiano Pasini</a>, I investigated  mechanically-reprogrammable metamaterials.</p>
         <p>I also worked on adaptive drug delivery devices with Prof. <a href="https://www.l4te.org/" style="color: white;">Giovanni Traverso</a> at Harvard Medical School and MIT, where I was a Visiting Undergraduate Student Researcher.</p>
       </div>
       <div class="links">
@@ -417,24 +510,26 @@ body:has(dialog[open]) { overflow: hidden; }
       <p class="meta">Manuscript Under Review</p>
       <h3>A <em>Serpentes</em>-inspired adaptive needle for stress-minimized delivery of complex therapeutics</h3>
       <p>Y.-G. Park, J. S. Lee, Z. Kang, … <strong>A. R. Ismael</strong>, et al.</p>
+      <a class="project-link" href="#needle" aria-label="View project — Adaptive needles for cell delivery">View project <span aria-hidden="true">↓</span></a>
     </div>
     <div class="paper">
       <p class="meta">Nature <span>·</span> 2025</p>
       <h3><a href="https://doi.org/10.1038/s41586-025-09304-4" target="_blank" rel="noopener">Mechanical underwater adhesive devices for soft substrates</a></h3>
       <p>Z. Kang, J. A. Gomez, A. M. Ross, … <strong>A. R. Ismael</strong>, et al.</p>
+      <a class="project-link" href="#adhesion" aria-label="View project — Underwater adhesion on soft tissue">View project <span aria-hidden="true">↓</span></a>
     </div>
   </section>
   <!-- PROJECTS
     The hidden lists supply the popup galleries. Each list item is one slide.
     To add a photo or video, copy a media item, change its label, filename and
     caption, then give it a unique data-key within that project.
-    A shortcut button's data-slide matches the slide's data-key.
+    The cover and title use data-slide to choose the opening slide.
     In comparison tables, each image's alt text also serves as its caption.
   -->
   <section id="projects" aria-labelledby="pt">
     <div class="titlebar"><h2 id="pt">Selected Projects</h2><p>Computational & Experimental Work</p></div>
 
-    <span hidden id="gallery-label">Open gallery for</span>
+    <span hidden id="gallery-label">View media for</span>
     <!-- INGESTIBLE -->
     <article id="ingestible">
       <button class="cover" data-project="ingestible" data-slide="setup" aria-labelledby="gallery-label ingestible-title">
@@ -443,63 +538,126 @@ body:has(dialog[open]) { overflow: hidden; }
       </button>
       <div>
         <p class="meta">Harvard University <span>·</span> Jun. 2026 – Present</p>
-        <h3 id="ingestible-title">Self-deploying ingestible for the digestive tract</h3>
-        <p>I’m studying how the digestive tract senses stretch. I designed 6 auxetic structures and modelled the strain they produce. The designs reached around 70% expansion. Currently, I am establishing how tract tissue distends based on geometry to further inform designs.</p>
-        <div class="links">
-          <button data-project="ingestible" data-slide="setup">Electrophysiology setup</button>
-          <button data-project="ingestible" data-slide="expansion">Expansion video</button>
-          <button data-project="ingestible" data-slide="designs">Probe designs (FEA)</button>
-          <button data-project="ingestible" data-slide="full-test">Full probe test</button>
-        </div>
+        <h3 id="ingestible-title"><button type="button" data-project="ingestible" data-slide="setup">Self-deploying ingestible for the digestive tract</button></h3>
       </div>
 
-      <!-- GALLERY | A self-deploying device for the gut -->
+      <!-- GALLERY | Self-deploying ingestible for the digestive tract -->
       <ol class="gallery-items" hidden>
         <li data-key="setup" data-label="Setup photo"
             data-file="assets/electrodes.jpg">
           Reference and recording electrodes in an ex vivo preparation of rat duodenum.
         </li>
         <li data-key="recording" data-label="Recording setup"
-            data-file="assets/Electrophysiology Recording.gif">
-          A closer view of the tissue and electrodes during electrophysiology recording.
+            data-file="assets/Electrophysiology Recording.mp4">
+          A closer view of the tissue and electrodes during electrophysiology recording. Probe is inside the distal colon.
         </li>
         <li data-key="expansion" data-label="Ex vivo expansion"
             data-file="assets/Ex vivo auxetic design expansion.mp4">
-          The auxetic device expands during an ex vivo test.
-        </li>
-        <li data-key="designs" data-label="All probe designs (FEA)"
-            data-file="assets/All designs for mechanoreceptor project fea.png">
-          FEA of the probe designs. Each plot uses its own colour scale for maximum principal strain.
+          The auxetic device expands during an <em>ex vivo</em> test in swine tissue.
         </li>
         <li data-key="full-test" data-label="Full probe test (FEA)"
             data-file="assets/Full probe testing fea.mp4">
           FEA of the full probe test using "rounded bumps."
         </li>
-        <li data-key="simulation" data-label="Probe simulation"
+        <li data-key="designs" data-label="All probe designs (FEA)"
+            data-template="probe-plots">
+          FEA of the probe designs. Each plot uses its own colour scale for maximum principal strain.
+        </li>
+        <!-- <li data-key="simulation" data-label="Probe simulation"
             data-file="assets/probe.mp4">
           A strain map shows how local deformation changes as the pointed probe moves.
+        </li> -->
+      </ol>
+      <template id="probe-plots">
+        <button class="detail overview" type="button" data-label="All four probe designs" aria-label="Enlarge all four probe designs together">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="7.5"/><path d="M16 16l5 5M7 10h6m-3-3v6"/>
+          </svg>
+          All four designs
+          <img hidden src="assets/All%20designs%20for%20mechanoreceptor%20project%20fea.png" alt="Maximum principal strain for the four probe designs. Each plot has its own colour scale.">
+        </button>
+        <div class="plot-pair">
+          <figure>
+            <figcaption>Rounded bumps</figcaption>
+            <button type="button" class="detail" data-label="Rounded bumps">
+              <img src="assets/Rounded%20Bumps%20FEA.png" alt="Maximum principal strain for the probe with rounded bumps.">
+            </button>
+          </figure>
+          <figure>
+            <figcaption>Pointed bumps</figcaption>
+            <button type="button" class="detail" data-label="Pointed bumps">
+              <img src="assets/Pointed%20Bumps%20FEA.png" alt="Maximum principal strain for the probe with pointed bumps.">
+            </button>
+          </figure>
+          <figure>
+            <figcaption>Lined bumps</figcaption>
+            <button type="button" class="detail" data-label="Lined bumps">
+              <img src="assets/Lined%20Bumps%20FEA.png" alt="Maximum principal strain for the probe with lined bumps.">
+            </button>
+          </figure>
+          <figure>
+            <figcaption>Toothed bumps</figcaption>
+            <button type="button" class="detail" data-label="Toothed bumps">
+              <img src="assets/Toothed%20Bumps%20FEA.png" alt="Maximum principal strain for the probe with toothed bumps.">
+            </button>
+          </figure>
+        </div>
+      </template>
+    </article>
+
+    <!-- FLEXURAL -->
+    <article id="flexural">
+      <button class="cover" data-project="flexural" data-slide="fixture" aria-labelledby="gallery-label flexural-title">
+        <img loading="lazy" src="assets/Flexural%20tool%20benchtop%20testing.jpg" alt="Flexural tool mounted in the benchtop test fixture.">
+        <span class="magnify" aria-hidden="true"></span>
+      </button>
+      <div>
+        <p class="meta">McGill University <span>·</span> Sep. 2025 – Jun. 2026</p>
+        <h3 id="flexural-title"><button type="button" data-project="flexural" data-slide="c-curve">Flexural tool for minimally invasive oral cavity exploration</button></h3>
+      </div>
+
+      <!-- GALLERY | Flexural tool for minimally invasive oral cavity exploration -->
+      <ol class="gallery-items" hidden>
+        <li data-key="fixture" data-label="Benchtop setup"
+            data-file="assets/Flexural tool benchtop testing.jpg">
+          The flexural tool mounted in the test fixture, with cables routed through the support. Cable tension actuates the tool.
         </li>
+        <li data-key="flexural tool design" data-label="Kirigami flexural tool"
+            data-file="assets/Kirigami flexural tool.png">
+          Flexible tool with kirigami-inspired cuts for flexibility while retaining stiffness.
+        </li>
+        <li data-key="c-curve" data-label="C-curve test"
+            data-file="assets/C curve test.mp4">
+          C-curve bending test of the flexural tool.
+        </li>
+        <li data-key="samples" data-label="TPU prototypes"
+            data-file="assets/10 TPU for flexural tool.jpg">
+          Ten 3D-printed TPU samples arranged by design for comparison.
+        </li>
+        <!-- <li data-key="team" data-label="Capstone team"
+            data-file="assets/Capstone Photo.jpg">
+          Our McGill capstone team presenting the portable soft robotics platform for ENT surgery.
+        </li> -->
       </ol>
     </article>
 
     <!-- MIDSOLE -->
     <article id="midsole">
-      <button class="cover" data-project="midsole" data-slide="compression-test" aria-labelledby="gallery-label midsole-title">
-        <img src="assets/test.jpg" alt="A printed midsole unit cell held between two compression plates">
-        <span class="play" aria-hidden="true"></span>
+      <button class="cover" data-project="midsole" data-slide="unit-cell" aria-labelledby="gallery-label midsole-title">
+        <img src="assets/Reprogrammable%20Unit%20Cell.jpg" alt="A unit cell for the shoe midsole composed of TPU.">
+        <span class="magnify" aria-hidden="true"></span>
       </button>
       <div>
         <p class="meta">McGill University <span>·</span> Sep. 2024 – Dec. 2025</p>
-        <h3 id="midsole-title">Reprogrammable shoe midsole</h3>
-        <p>I simulated more than 30 designs for the repeating cells in a shoe midsole. Of those, 27 could hold two stable shapes. The length and angle of each cell’s wings had the strongest influence on whether it could switch between them.</p>
-        <div class="links">
-          <button data-project="midsole" data-slide="unit-cell">View still</button>
-          <button data-project="midsole" data-slide="compression-test">3 videos</button>
-        </div>
+        <h3 id="midsole-title"><button type="button" data-project="midsole" data-slide="unit-cell">Reprogrammable shoe midsole unit cell</button></h3>
       </div>
 
       <!-- GALLERY | Reprogrammable shoe midsole -->
       <ol class="gallery-items" hidden>
+        <li data-key="unit-cell" data-label="Unit cell example"
+            data-file="assets/Reprogrammable Unit Cell.jpg">
+          A unit cell for the shoe midsole composed of TPU.
+        </li>
         <li data-key="compression-test" data-label="Compression test"
             data-file="assets/bench.mp4">
           A 3D-printed unit cell between the plates of a testing machine.
@@ -512,36 +670,45 @@ body:has(dialog[open]) { overflow: hidden; }
             data-file="assets/second-mesh.mp4">
           A second compression model shows how deformation concentrates near the joints.
         </li>
-        <li data-key="unit-cell" data-label="Unit cell"
-            data-file="assets/unit-cell.jpg">
-          Still from the compression simulation showing the mesh as the cell deforms.
+        <li data-key="compression-results" data-label="Compression and force–displacement"
+            data-template="compression-results">
+          The simulation shows the unit cell under compression. The curve shows how force changes with displacement.
         </li>
       </ol>
+      <template id="compression-results">
+        <div class="plot-pair">
+          <figure>
+            <figcaption>Compression simulation</figcaption>
+            <button type="button" class="detail" data-label="Compression simulation">
+              <img src="assets/unit-cell.jpg" alt="Finite element mesh of the deformed unit cell between the compression plates.">
+            </button>
+          </figure>
+          <figure>
+            <figcaption>Force–displacement curve</figcaption>
+            <button type="button" class="detail" data-label="Force–displacement curve">
+              <img src="assets/Unit%20cell%20force%20displacement%20curve.png" alt="Force plotted against displacement during the unit cell compression cycle.">
+            </button>
+          </figure>
+        </div>
+      </template>
     </article>
 
     <!-- ADHESION -->
-    <article id="adhesion">
+    <article id="adhesion" tabindex="-1">
       <button class="cover" data-project="adhesion" data-slide="simulation" aria-labelledby="gallery-label adhesion-title">
         <img src="assets/grip.jpg" alt="Cross-section of an adhesive device in contact with a soft surface">
         <span class="play" aria-hidden="true"></span>
       </button>
       <div>
         <p class="meta">Harvard Medical School &amp; MIT <span>·</span> Aug. 2023 – Dec. 2024</p>
-        <h3 id="adhesion-title">Underwater adhesion on soft tissue</h3>
-        <p>How does a device grip a wet, flexible surface? I modelled three designs in Abaqus to study how the ridges of a remora-inspired device displace water and create suction.</p>
-        <div class="links">
-          <button data-project="adhesion" data-slide="simulation">3 videos</button>
-          <button data-project="adhesion" data-slide="contact">Compare contact</button>
-          <button data-project="adhesion" data-slide="geometries">Remora designs</button>
-          <a href="https://doi.org/10.1038/s41586-025-09304-4" target="_blank" rel="noopener">Read the paper</a>
-        </div>
+        <h3 id="adhesion-title"><button type="button" data-project="adhesion" data-slide="simulation">Underwater adhesion on soft tissue</button></h3>
       </div>
 
       <!-- GALLERY | Underwater adhesion on soft tissue -->
       <ol class="gallery-items" hidden>
         <li data-key="simulation" data-label="3D simulation"
             data-file="assets/adhesion.mp4">
-          A folded adhesive device displaces water as it contacts the surface.
+          A folded adhesive device displaces water as it contacts the surface. No gravity condition applied yet.
         </li>
         <li data-key="section" data-label="Cross-section"
             data-file="assets/section.mp4">
@@ -549,12 +716,12 @@ body:has(dialog[open]) { overflow: hidden; }
         </li>
         <li data-key="design-video" data-label="Design comparison video"
             data-file="assets/comparison.mp4">
-          One-piece, furled and unfurled designs compared in the supplementary video from our Nature paper.
+          One-piece, furled and unfurled designs compared in the supplementary video from our <em>Nature</em> paper.
         </li>
-        <li data-key="model" data-label="Model view"
+        <!-- <li data-key="model" data-label="Model view"
             data-file="assets/adhesion-model.jpg">
           Still from the 3D simulation of water displacement around the adhesive.
-        </li>
+        </li> -->
         <li data-key="contact" data-label="Contact comparison"
             data-template="remora">
           Compare the simulation and experiment before and after contact. Select a view to see the full image.
@@ -594,26 +761,21 @@ body:has(dialog[open]) { overflow: hidden; }
     </article>
 
     <!-- NEEDLE -->
-    <article id="needle">
+    <article id="needle" tabindex="-1">
       <button class="cover" data-project="needle" data-slide="steel" aria-labelledby="gallery-label needle-title">
-        <img src="assets/flow.jpg" alt="Two meshed particles inside a simulated steel needle">
+        <img src="assets/flow.jpg" alt="2 stem cells inside a simulated steel needle">
         <span class="play" aria-hidden="true"></span>
       </button>
       <div>
         <p class="meta">Harvard Medical School &amp; MIT <span>·</span> Nov. 2023 – Nov. 2024</p>
-        <h3 id="needle-title">Adaptive needles for cell delivery</h3>
-        <p>I compared liquid gallium and steel needles in a fluid–structure simulation. Across the payload sizes I tested, the model predicted a 59.4% reduction in peak stress with the adaptive needle.</p>
-        <div class="links">
-          <button data-project="needle" data-slide="mesh">View still</button>
-          <button data-project="needle" data-slide="steel">2 videos</button>
-        </div>
+        <h3 id="needle-title"><button type="button" data-project="needle" data-slide="steel">Adaptive needles for cell delivery</button></h3>
       </div>
 
       <!-- GALLERY | Adaptive needles for cell delivery -->
       <ol class="gallery-items" hidden>
         <li data-key="steel" data-label="Steel needle"
             data-file="assets/steel.mp4">
-          The steel model tracks the motion of two particles in the fluid.
+          The steel model tracks the motion of 2 stem cells in the fluid.
         </li>
         <li data-key="gallium" data-label="Liquid gallium"
             data-file="assets/gallium.mp4">
@@ -621,7 +783,7 @@ body:has(dialog[open]) { overflow: hidden; }
         </li>
         <li data-key="mesh" data-label="Mesh view"
             data-file="assets/needle-model.jpg">
-          Still from the steel needle simulation showing the mesh used to model the two particles.
+          Still from the steel needle simulation showing the mesh used to model the 2 stem cells.
         </li>
       </ol>
     </article>
@@ -633,14 +795,8 @@ body:has(dialog[open]) { overflow: hidden; }
         <span class="play" aria-hidden="true"></span>
       </button>
       <div>
-        <p class="meta">Harvard Medical School &amp; MIT <span>·</span> Feb – Aug 2024</p>
-        <h3 id="syringe-title">Motor-driven syringe test rig</h3>
-        <p>I built a test rig to measure how fluid and needle size affect injection flow. I designed a dozen syringe grips and used a LabVIEW-controlled motor to apply force. Across the fluids and gauges we tested, flow levelled off above 15 N.</p>
-        <div class="links">
-          <button data-project="syringe" data-slide="setup">2 videos</button>
-          <button data-project="syringe" data-slide="stand">Test stand</button>
-          <button data-project="syringe" data-slide="casings">Casing designs</button>
-        </div>
+        <p class="meta">Harvard Medical School &amp; MIT <span>·</span> Feb. – Aug. 2024</p>
+        <h3 id="syringe-title"><button type="button" data-project="syringe" data-slide="setup">Motor-driven syringe test rig</button></h3>
       </div>
 
       <!-- GALLERY | Motor-driven syringe test rig -->
@@ -659,7 +815,7 @@ body:has(dialog[open]) { overflow: hidden; }
         </li>
         <li data-key="casings" data-label="Casing designs"
             data-template="casings">
-          Compare the grip and the two views of the stepper motor housing. Select a view to see the full image.
+          Compare the grip and the 2 views of the stepper motor housing. Select a view to see the full image.
         </li>
       </ol>
       <template id="casings">
@@ -685,6 +841,27 @@ body:has(dialog[open]) { overflow: hidden; }
         </div>
       </template>
     </article>
+
+    <!-- SURE -->
+    <article id="sure">
+      <button class="cover" data-project="sure" data-slide="poster" aria-labelledby="gallery-label sure-title">
+        <img loading="lazy" src="assets/SURE%202022%20Poster.jpeg" alt="SURE 2022 research poster on a pediatric cardiac stent.">
+        <span class="magnify" aria-hidden="true"></span>
+      </button>
+      <div>
+        <p class="meta">McGill University <span>·</span> May – Aug. 2022 <span>·</span> SURE 2022 poster</p>
+        <h3 id="sure-title"><button type="button" data-project="sure" data-slide="poster">Pediatric cardiac stent design</button></h3>
+        <!-- <p class="poster-summary">I modelled three stent designs in SolidWorks and simulated their expansion in ANSYS. The honeycomb design produced the lowest stress on the artery wall in my simulations.</p> -->
+      </div>
+
+      <!-- GALLERY | Pediatric cardiac stent design -->
+      <ol class="gallery-items" hidden>
+        <li data-key="poster" data-label="SURE 2022 · Pediatric cardiac stent"
+            data-file="assets/SURE 2022 Poster.jpeg">
+          Development of a Metallic Biocompatible Pediatric Cardiac Stent. A. R. Ismael, M. Lawal, H. Valtchanov and R. Mongrain, McGill University.
+        </li>
+      </ol>
+    </article>
   </section>
   <!-- JOURNALISM. Each link opens my author page at that publication. -->
   <section id="journalism" aria-labelledby="journalism-title">
@@ -697,7 +874,8 @@ body:has(dialog[open]) { overflow: hidden; }
       </div>
       <div>
         <p><strong>Science Editor &amp; Writer, News Writer</strong></p>
-        <p>I led a team of writers who explained McGill research to a general audience. I also covered student politics and interviewed faculty and graduate students about the challenges of academic life in STEM.</p>
+        <p>I led a team of writers who explained McGill research to a general audience and made a feature about academia's "Publish or Perish" miindset. Afterwards, I covered student politics and McGill political decisions.</p>
+        <p>No link, as <em>The Tribune</em> website is undergoing maintenance.</p>
       </div>
     </article>
     <article>
@@ -708,8 +886,8 @@ body:has(dialog[open]) { overflow: hidden; }
       </div>
       <div>
         <p><strong>News Editor &amp; Writer, Science Writer, Arts Writer</strong></p>
-        <p>I led coverage of student politics and activism at MIT, interviewed President Sally Kornbluth about Institute decisions, and profiled undergraduate design teams at the Edgerton Showcase.</p>
-        <div class="links"><a href="https://thetech.com/authors/russel-ismael" target="_blank" rel="noopener">Read my articles in The Tech</a></div>
+        <p>I led coverage of student politics and activism at MIT, interviewed President Sally Kornbluth about Institute decisions, and profiled the scientific endeavours being done at MIT.</p>
+        <div class="links"><a href="https://thetech.com/authors/russel-ismael" target="_blank" rel="noopener">Read my articles in <em>The Tech</em></a></div>
       </div>
     </article>
     <article>
@@ -720,15 +898,15 @@ body:has(dialog[open]) { overflow: hidden; }
       </div>
       <div>
         <p><strong>Contributor</strong></p>
-        <p>I wrote about the 2022 Philippine presidential election and the Rajapaksa family’s role in Sri Lankan politics.</p>
-        <div class="links"><a href="https://mironline.ca/author/russel-ismael/" target="_blank" rel="noopener">Read my articles in the McGill International Review</a></div>
+        <p>I wrote about global politics, with a specific interest in the Asia-Pacific.</p>
+        <div class="links"><a href="https://mironline.ca/author/russel-ismael/" target="_blank" rel="noopener">Read my articles in the <em>McGill International Review</em></a></div>
       </div>
     </article>
   </section>
 </main>
 <footer><span>© Andrei Russel Ismael</span><a href="#top">Back to top</a></footer>
 </div>
-<dialog aria-labelledby="gallery-title">
+<dialog id="gallery" aria-labelledby="gallery-title">
   <div class="topline"><h2 id="gallery-title"></h2><button type="button" class="close" aria-label="Close gallery" autofocus>×</button></div>
   <div class="stage"></div>
   <div class="gallery-nav" role="group" aria-label="Browse project media">
@@ -741,10 +919,24 @@ body:has(dialog[open]) { overflow: hidden; }
   </div>
   <p id="caption" aria-live="polite"></p>
 </dialog>
+<dialog id="image-preview" aria-labelledby="preview-title" aria-describedby="preview-caption">
+  <div class="topline">
+    <h2 id="preview-title"></h2>
+    <button type="button" class="close" id="preview-close" aria-label="Close enlarged image" autofocus>×</button>
+  </div>
+  <div id="preview-scroll" tabindex="0" aria-label="Scrollable image">
+    <button type="button" id="zoom-image" aria-label="Zoom in" aria-pressed="false">
+      <img id="preview-image" alt="">
+    </button>
+  </div>
+  <p id="preview-caption"></p>
+</dialog>
 <!-- GALLERY CONTROLS. Edit the media lists under PROJECTS to change slides. -->
 <script>
 const select = selector => document.querySelector(selector);
-const dialog = select('dialog');
+const dialog = select('#gallery');
+const preview = select('#image-preview');
+const previewImage = select('#preview-image');
 const stage = select('.stage');
 const choices = select('.choices');
 const caption = select('#caption');
@@ -763,24 +955,42 @@ document.querySelectorAll('#projects article').forEach(article => {
   projects[article.id] = { items };
 });
 
-// Each comparison is one slide. Add its individual views to the same project.
-for (const data of Object.values(projects)) {
-  const details = [];
-  data.items.forEach((item, parent) => {
-    if (!item.template) return;
-    const template = document.getElementById(item.template);
-    item.firstDetail = data.items.length + details.length;
-    template.content.querySelectorAll('.detail').forEach(link => {
-      details.push({
-        file: link.getAttribute('href'),
-        label: link.dataset.label,
-        caption: link.querySelector('img').alt,
-        parent
-      });
-    });
-  });
-  data.items.push(...details);
+const zoom = select('#zoom-image');
+const viewport = select('#preview-scroll');
+
+function setZoom(expanded) {
+  zoom.classList.toggle('expanded', expanded);
+  zoom.setAttribute('aria-pressed', String(expanded));
+  zoom.setAttribute('aria-label', expanded ? 'Zoom out' : 'Zoom in');
+  zoom.style.width = expanded ? Math.max(viewport.clientWidth * 2, previewImage.naturalWidth) + 'px' : '';
 }
+
+function enlarge(file, label, description, poster = false) {
+  select('#preview-title').textContent = label;
+  select('#preview-caption').textContent = description;
+  preview.classList.toggle('poster', poster);
+  setZoom(false);
+  previewImage.src = file;
+  preview.showModal();
+  viewport.scrollTo(0, 0);
+}
+
+select('#preview-close').onclick = () => preview.close();
+zoom.onclick = event => {
+  const box = previewImage.getBoundingClientRect();
+  // Keep the selected part of a letterboxed image in view when zooming.
+  const ratio = previewImage.naturalWidth / previewImage.naturalHeight;
+  if (!ratio || !Number.isFinite(ratio)) return;
+  const w = Math.min(box.width, box.height * ratio);
+  const h = Math.min(box.height, box.width / ratio);
+  const fraction = (v, start, total, visible) =>
+    Math.max(0, Math.min(1, (v - start - (total - visible) / 2) / visible));
+  const x = event.detail ? fraction(event.clientX, box.left, box.width, w) : .5;
+  const y = event.detail ? fraction(event.clientY, box.top, box.height, h) : .5;
+  setZoom(!zoom.classList.contains('expanded'));
+  viewport.scrollTo(x * previewImage.clientWidth - viewport.clientWidth / 2,
+                    y * previewImage.clientHeight - viewport.clientHeight / 2);
+};
 
 function clearPlayer() {
   const video = stage.querySelector('video');
@@ -796,49 +1006,43 @@ function showComparison(item) {
   const group = document.createElement('div');
   group.className = 'comparison';
   group.append(document.getElementById(item.template).content.cloneNode(true));
-  group.querySelectorAll('.detail').forEach((link, offset) => {
+  group.querySelectorAll('.detail').forEach(link => {
+    link.setAttribute('aria-haspopup','dialog');
     link.onclick = event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      show(item.firstDetail + offset);
-      choices.focus({preventScroll:true});
+      const image = link.querySelector('img');
+      enlarge(image.getAttribute('src'), link.dataset.label, image.alt);
     };
   });
   stage.append(group);
 }
 
 function showMedia(item) {
-  const video = item.file.endsWith('.mp4');
-  const media = document.createElement(video ? 'video' : 'img');
-  if (video) {
-    media.controls = true;
-    media.muted = true;
-    media.playsInline = true;
-    media.setAttribute('aria-label', project.title + ' — ' + item.label);
-  } else {
-    media.alt = item.caption;
-    const link = document.createElement('a');
-    link.href = item.file;
-    link.target = '_blank';
-    link.rel = 'noopener';
-    link.textContent = 'Open full resolution';
-    caption.append(' ', link);
+  if (!item.file.toLowerCase().endsWith('.mp4')) {
+    const still = document.createElement('button');
+    still.type = 'button';
+    still.className = 'still';
+    still.setAttribute('aria-haspopup','dialog');
+    still.setAttribute('aria-label', 'Enlarge ' + item.label);
+    const image = document.createElement('img');
+    image.src = item.file;
+    image.alt = item.caption;
+    still.append(image);
+    still.onclick = () => enlarge(item.file, item.label, item.caption);
+    stage.append(still);
+    return;
   }
-  if (item.parent !== undefined) {
-    const back = document.createElement('button');
-    back.type = 'button';
-    back.textContent = 'Back to comparison';
-    back.onclick = () => {
-      show(item.parent);
-      choices.focus({preventScroll:true});
-    };
-    caption.append(' ', back);
-  }
+  const media = document.createElement('video');
+  media.controls = true;
+  media.muted = true;
+  media.playsInline = true;
+  media.setAttribute('aria-label', project.title + ' — ' + item.label);
   media.src = item.file;
   stage.append(media);
-  if (video) media.play().catch(() => {});
+  media.play().catch(() => {});
   if (item.file === 'assets/comparison.mp4') {
-    caption.insertAdjacentHTML('beforeend',' <a href="https://doi.org/10.1038/s41586-025-09304-4" target="_blank" rel="noopener">Kang et al. (2025)</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Resized for the web.');
+    caption.insertAdjacentHTML('beforeend',' <a href="https://doi.org/10.1038/s41586-025-09304-4" target="_blank" rel="noopener">Kang et al.</a>');
   }
 }
 
@@ -865,7 +1069,13 @@ document.querySelectorAll('[data-project]').forEach(button => {
   button.onclick = () => {
     const key = button.dataset.project;
     const title = document.getElementById(key).querySelector('h3').textContent.trim();
-    project = { title, items: projects[key].items };
+    const items = projects[key].items;
+    if (items.length === 1 && items[0].file && !items[0].file.toLowerCase().endsWith('.mp4')) {
+      const item = items[0];
+      enlarge(item.file, item.label, item.caption, key === 'sure');
+      return;
+    }
+    project = { title, items };
     select('#gallery-title').textContent = title;
     choices.replaceChildren();
     project.items.forEach((item, i) => {
@@ -882,13 +1092,15 @@ document.querySelectorAll('[data-project]').forEach(button => {
 choices.onchange = () => show(Number(choices.value));
 select('.previous').onclick = () => step(-1);
 select('.next').onclick = () => step(1);
-select('.close').onclick = () => dialog.close();
+select('#gallery .close').onclick = () => dialog.close();
 dialog.addEventListener('close', clearPlayer);
-dialog.addEventListener('click', event => {
-  if (event.target !== dialog) return;
-  const r = dialog.getBoundingClientRect();
-  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
-});
+for (const panel of [dialog, preview]) {
+  panel.addEventListener('click', event => {
+    if (event.target !== panel) return;
+    const r = panel.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) panel.close();
+  });
+}
 dialog.addEventListener('keydown', event => {
   if (event.target.closest('video,select') || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
   event.preventDefault();
