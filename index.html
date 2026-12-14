@@ -14,6 +14,12 @@
 <!-- STYLES -->
 <style>
 :root {
+  /* PROJECT FONT SIZES — increase a value to make that text larger. */
+  --project-title-size: 1.4rem;
+  --project-info-size: 0.95rem;       /* University and dates */
+  --mobile-project-title-size: 1.125rem;
+  --mobile-project-info-size: 0.875rem;
+
   --paper: #fff;
   --ink: #0a2145;
   --sub: #435b79;
@@ -198,7 +204,35 @@ article:last-child,.paper:last-child { padding-bottom: 3px; }
 /* Compact project rows. Covers and titles open the same gallery. */
 #projects article { align-items: center; grid-template-columns: 23% 1fr; padding-block: 21px; }
 #projects .cover { margin-top: 0; aspect-ratio: 1.65; }
-#projects h3 { margin: 6px 0 0; line-height: 1.3; text-wrap: balance; }
+#projects h3 { font-size: var(--project-title-size); margin: 7px 0 0; line-height: 1.3; text-wrap: balance; }
+#projects .meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  font-size: var(--project-info-size);
+}
+#projects .meta span { padding: 0; }
+.school, .school-marks { display: inline-flex; align-items: center; gap: 8px; }
+.school-marks { flex: none; gap: 5px; }
+.school-marks img { display: block; width: auto; height: 2em; }
+.school-marks .harvard { height: 2.15em; }
+/* The supplied MIT file has a large blank margin. Frame just the mark. */
+.school-marks .mit { position: relative; width: 2.68em; height: 1.56em; overflow: hidden; }
+.school-marks .mit img {
+  position: absolute;
+  width: 6.9em;
+  height: auto;
+  left: -2.19em;
+  top: -1.91em;
+  filter: contrast(1.15) brightness(1.02);
+}
+.project-date { display: inline-flex; gap: 10px; align-items: baseline; }
+@media(max-width:815px) {
+  #projects .meta { flex-direction: column; align-items: flex-start; }
+  .project-date > .separator { display: none; }
+}
+
 #projects h3 button { color: inherit; font: inherit; letter-spacing: inherit; text-align: left; }
 #projects article:has(.cover:hover) h3 button { text-decoration: underline; }
 #midsole .cover img { object-position: 50% 48%; }
@@ -207,11 +241,15 @@ article:last-child,.paper:last-child { padding-bottom: 3px; }
 .poster-summary { margin-top: 9px; }
 @media(max-width:670px) {
   #projects article { display: grid; grid-template-columns: 31% minmax(0,1fr); gap: 14px; padding-block: 18px; }
-  #projects h3 { font-size: 1.06rem; }
-  #projects .meta { font-size: .81rem; }
+  #projects h3 { font-size: var(--mobile-project-title-size); }
+  .school { flex-wrap: wrap; row-gap: 5px; }
+  .school-marks { font-size: .9em; }
+  .project-date { display: block; }
+
+  #projects .meta { font-size: var(--mobile-project-info-size); }
   #projects .cover,#projects #sure .cover { aspect-ratio: 1; margin: 0; }
   #projects .play,#projects .magnify { transform: scale(.8); transform-origin: bottom left; bottom: 5px; left: 5px; }
-  #projects #sure { align-items: start; }
+  #projects #sure { align-items: center; }
   #sure .poster-summary { font-size: .93rem; }
 }
 /* Project comparisons */
@@ -537,7 +575,15 @@ body:has(dialog[open]) { overflow: hidden; }
         <span class="magnify" aria-hidden="true"></span>
       </button>
       <div>
-        <p class="meta">Harvard University <span>·</span> Jun. 2026 – Present</p>
+        <p class="meta">
+          <span class="school">
+            <span class="school-marks" aria-hidden="true">
+              <img class="harvard" src="assets/Harvard%20Logo.png" alt="">
+            </span>
+            <span>Harvard University</span>
+          </span>
+          <span class="project-date"><span class="separator">·</span> Jun. 2026 – Present</span>
+        </p>
         <h3 id="ingestible-title"><button type="button" data-project="ingestible" data-slide="setup">Self-deploying ingestible for the digestive tract</button></h3>
       </div>
 
@@ -612,7 +658,15 @@ body:has(dialog[open]) { overflow: hidden; }
         <span class="magnify" aria-hidden="true"></span>
       </button>
       <div>
-        <p class="meta">McGill University <span>·</span> Sep. 2025 – Jun. 2026</p>
+        <p class="meta">
+          <span class="school">
+            <span class="school-marks" aria-hidden="true">
+              <img src="assets/McGill%20Logo.jpg" alt="">
+            </span>
+            <span>McGill University</span>
+          </span>
+          <span class="project-date"><span class="separator">·</span> Sep. 2025 – Jun. 2026</span>
+        </p>
         <h3 id="flexural-title"><button type="button" data-project="flexural" data-slide="c-curve">Flexural tool for minimally invasive oral cavity exploration</button></h3>
       </div>
 
@@ -648,7 +702,15 @@ body:has(dialog[open]) { overflow: hidden; }
         <span class="magnify" aria-hidden="true"></span>
       </button>
       <div>
-        <p class="meta">McGill University <span>·</span> Sep. 2024 – Dec. 2025</p>
+        <p class="meta">
+          <span class="school">
+            <span class="school-marks" aria-hidden="true">
+              <img src="assets/McGill%20Logo.jpg" alt="">
+            </span>
+            <span>McGill University</span>
+          </span>
+          <span class="project-date"><span class="separator">·</span> Sep. 2024 – Dec. 2025</span>
+        </p>
         <h3 id="midsole-title"><button type="button" data-project="midsole" data-slide="unit-cell">Reprogrammable shoe midsole unit cell</button></h3>
       </div>
 
@@ -700,7 +762,16 @@ body:has(dialog[open]) { overflow: hidden; }
         <span class="play" aria-hidden="true"></span>
       </button>
       <div>
-        <p class="meta">Harvard Medical School &amp; MIT <span>·</span> Aug. 2023 – Dec. 2024</p>
+        <p class="meta">
+          <span class="school">
+            <span class="school-marks" aria-hidden="true">
+              <img src="assets/Harvard%20Medical%20School%20Logo.jpg" alt="">
+              <span class="mit"><img src="assets/MIT%20LOGO.jpg" alt=""></span>
+            </span>
+            <span>Harvard Medical School &amp; MIT</span>
+          </span>
+          <span class="project-date"><span class="separator">·</span> Aug. 2023 – Dec. 2024</span>
+        </p>
         <h3 id="adhesion-title"><button type="button" data-project="adhesion" data-slide="simulation">Underwater adhesion on soft tissue</button></h3>
       </div>
 
@@ -767,7 +838,16 @@ body:has(dialog[open]) { overflow: hidden; }
         <span class="play" aria-hidden="true"></span>
       </button>
       <div>
-        <p class="meta">Harvard Medical School &amp; MIT <span>·</span> Nov. 2023 – Nov. 2024</p>
+        <p class="meta">
+          <span class="school">
+            <span class="school-marks" aria-hidden="true">
+              <img src="assets/Harvard%20Medical%20School%20Logo.jpg" alt="">
+              <span class="mit"><img src="assets/MIT%20LOGO.jpg" alt=""></span>
+            </span>
+            <span>Harvard Medical School &amp; MIT</span>
+          </span>
+          <span class="project-date"><span class="separator">·</span> Nov. 2023 – Nov. 2024</span>
+        </p>
         <h3 id="needle-title"><button type="button" data-project="needle" data-slide="steel">Adaptive needles for cell delivery</button></h3>
       </div>
 
@@ -795,7 +875,16 @@ body:has(dialog[open]) { overflow: hidden; }
         <span class="play" aria-hidden="true"></span>
       </button>
       <div>
-        <p class="meta">Harvard Medical School &amp; MIT <span>·</span> Feb. – Aug. 2024</p>
+        <p class="meta">
+          <span class="school">
+            <span class="school-marks" aria-hidden="true">
+              <img src="assets/Harvard%20Medical%20School%20Logo.jpg" alt="">
+              <span class="mit"><img src="assets/MIT%20LOGO.jpg" alt=""></span>
+            </span>
+            <span>Harvard Medical School &amp; MIT</span>
+          </span>
+          <span class="project-date"><span class="separator">·</span> Feb. – Aug. 2024</span>
+        </p>
         <h3 id="syringe-title"><button type="button" data-project="syringe" data-slide="setup">Motor-driven syringe test rig</button></h3>
       </div>
 
@@ -849,7 +938,15 @@ body:has(dialog[open]) { overflow: hidden; }
         <span class="magnify" aria-hidden="true"></span>
       </button>
       <div>
-        <p class="meta">McGill University <span>·</span> May – Aug. 2022 <span>·</span> SURE 2022 poster</p>
+        <p class="meta">
+          <span class="school">
+            <span class="school-marks" aria-hidden="true">
+              <img src="assets/McGill%20Logo.jpg" alt="">
+            </span>
+            <span>McGill University</span>
+          </span>
+          <span class="project-date"><span class="separator">·</span> May – Aug. 2022 · SURE 2022 poster</span>
+        </p>
         <h3 id="sure-title"><button type="button" data-project="sure" data-slide="poster">Pediatric cardiac stent design</button></h3>
         <!-- <p class="poster-summary">I modelled three stent designs in SolidWorks and simulated their expansion in ANSYS. The honeycomb design produced the lowest stress on the artery wall in my simulations.</p> -->
       </div>
