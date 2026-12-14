@@ -3,14 +3,29 @@ const projects = {
   "ingestible": {
     "items": [
       {
-        "file": "assets/probe.mp4",
-        "label": "Probe simulation",
-        "caption": "A strain map shows how local deformation changes as the pointed probe moves."
-      },
-      {
         "file": "assets/electrodes.jpg",
         "label": "Setup photo",
         "caption": "Reference and recording electrodes in an ex vivo preparation of rat duodenum."
+      },
+      {
+        "file": "assets/Electrophysiology Recording.gif",
+        "label": "Recording setup",
+        "caption": "A closer view of the tissue and electrodes during electrophysiology recording."
+      },
+      {
+        "file": "assets/Ex vivo auxetic design expansion.mp4",
+        "label": "Ex vivo expansion",
+        "caption": "The auxetic device expands during an ex vivo test."
+      },
+      {
+        "file": "assets/All designs for mechanoreceptor project fea.png",
+        "label": "Probe designs (FEA)",
+        "caption": "Finite element analysis of the probe designs. Each plot uses its own colour scale for maximum principal strain."
+      },
+      {
+        "file": "assets/probe.mp4",
+        "label": "Probe simulation",
+        "caption": "A strain map shows how local deformation changes as the pointed probe moves."
       }
     ]
   },
@@ -52,13 +67,23 @@ const projects = {
       },
       {
         "file": "assets/comparison.mp4",
-        "label": "Three designs",
+        "label": "Design comparison video",
         "caption": "One-piece, furled and unfurled designs compared in the supplementary video from our Nature paper."
       },
       {
         "file": "assets/adhesion-model.jpg",
         "label": "Model view",
         "caption": "Still from the 3D simulation of water displacement around the adhesive."
+      },
+      {
+        "template": "remora",
+        "label": "Contact comparison",
+        "caption": "Compare the simulation and experiment before and after contact. Select a view to see the full image."
+      },
+      {
+        "file": "assets/All three remora geometries.png",
+        "label": "Remora designs",
+        "caption": "One-piece, furled and unfurled designs with their simulated stress distributions. Each plot has its own colour scale."
       }
     ]
   },
@@ -97,60 +122,151 @@ const projects = {
         "file": "assets/test-stand.jpg",
         "label": "Test stand",
         "caption": "Still from the benchtop test showing the motor, syringe and collection vial."
+      },
+      {
+        "template": "casings",
+        "label": "Casing designs",
+        "caption": "Compare the grip and the two views of the stepper motor housing. Select a view to see the full image."
       }
     ]
   }
 };
-const select=s=>document.querySelector(s);
-const dialog=select('dialog'),stage=select('.stage'),choices=select('.choices');
-let project,index;
-function clearPlayer(){
-  const v=stage.querySelector('video');
-  if(v){v.pause();v.removeAttribute('src');v.load()}
+const select = selector => document.querySelector(selector);
+const dialog = select('dialog');
+const stage = select('.stage');
+const choices = select('.choices');
+const caption = select('#caption');
+let project, index;
+
+// Each comparison is one slide. Add its individual views to the same project.
+for (const data of Object.values(projects)) {
+  const details = [];
+  data.items.forEach((item, parent) => {
+    if (!item.template) return;
+    const template = document.getElementById(item.template);
+    item.firstDetail = data.items.length + details.length;
+    template.content.querySelectorAll('.detail').forEach(link => {
+      details.push({
+        file: link.getAttribute('href'),
+        label: link.dataset.label,
+        caption: link.querySelector('img').alt,
+        parent
+      });
+    });
+  });
+  data.items.push(...details);
+}
+
+function clearPlayer() {
+  const video = stage.querySelector('video');
+  if (video) {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  }
   stage.replaceChildren();
 }
-function show(n){
-  clearPlayer();
-  index=n;
-  const item=project.items[n];
-  const video=item.file.endsWith('.mp4');
-  const media=document.createElement(video?'video':'img');
-  if(video){
-    media.controls=true;media.muted=true;media.playsInline=true;
-    media.setAttribute('aria-label',project.title+' — '+item.label);
-  }else media.alt=item.caption;
-  media.setAttribute('aria-describedby','caption');
-  media.src=item.file;
+
+function showComparison(item) {
+  const group = document.createElement('div');
+  group.className = 'comparison';
+  group.append(document.getElementById(item.template).content.cloneNode(true));
+  group.querySelectorAll('.detail').forEach((link, offset) => {
+    link.onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      show(item.firstDetail + offset);
+      choices.focus({preventScroll:true});
+    };
+  });
+  stage.append(group);
+}
+
+function showMedia(item) {
+  const video = item.file.endsWith('.mp4');
+  const media = document.createElement(video ? 'video' : 'img');
+  if (video) {
+    media.controls = true;
+    media.muted = true;
+    media.playsInline = true;
+    media.setAttribute('aria-label', project.title + ' — ' + item.label);
+  } else {
+    media.alt = item.caption;
+    const link = document.createElement('a');
+    link.href = item.file;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Open full resolution';
+    caption.append(' ', link);
+  }
+  if (item.parent !== undefined) {
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.textContent = 'Back to comparison';
+    back.onclick = () => {
+      show(item.parent);
+      choices.focus({preventScroll:true});
+    };
+    caption.append(' ', back);
+  }
+  media.src = item.file;
   stage.append(media);
-  if(video)media.play().catch(()=>{});
-  const caption=select('#caption');
-  caption.textContent=item.caption;
-  if(item.file==='assets/comparison.mp4'){
+  if (video) media.play().catch(() => {});
+  if (item.file === 'assets/comparison.mp4') {
     caption.insertAdjacentHTML('beforeend',' <a href="https://doi.org/10.1038/s41586-025-09304-4" target="_blank" rel="noopener">Kang et al. (2025)</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Resized for the web.');
   }
-  Array.from(choices.children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(n===i)));
 }
-document.querySelectorAll('[data-project]').forEach(btn=>btn.onclick=()=>{
-  const key=btn.dataset.project;
-  project={...projects[key], title:document.getElementById(key).querySelector('h3').textContent.trim()};
-  select('#gallery-title').textContent=project.title;
-  choices.replaceChildren();
-  project.items.forEach((item,i)=>{
-    const b=document.createElement('button');b.textContent=item.label;b.onclick=()=>show(i);choices.append(b);
-  });
-  dialog.showModal();show(Number(btn.dataset.index || 0));
+
+function show(n) {
+  clearPlayer();
+  index = n;
+  const item = project.items[n];
+  choices.value = String(n);
+  select('.count').textContent = (n + 1) + ' / ' + project.items.length;
+  caption.textContent = item.caption;
+  if (item.template) showComparison(item);
+  else showMedia(item);
+  stage.scrollTop = 0;
+  dialog.scrollTop = 0;
+}
+
+function step(delta) {
+  const length = project.items.length;
+  show((index + delta + length) % length);
+}
+
+document.querySelectorAll('[data-project]').forEach(button => {
+  button.setAttribute('aria-haspopup','dialog');
+  button.onclick = () => {
+    const key = button.dataset.project;
+    const title = document.getElementById(key).querySelector('h3').textContent.trim();
+    project = { title, items: projects[key].items };
+    select('#gallery-title').textContent = title;
+    choices.replaceChildren();
+    project.items.forEach((item, i) => {
+      const option = document.createElement('option');
+      option.value = String(i);
+      option.textContent = item.label;
+      choices.append(option);
+    });
+    dialog.showModal();
+    show(Number(button.dataset.index || 0));
+  };
 });
-select('.close').onclick=()=>dialog.close();
-dialog.addEventListener('close',clearPlayer);
-dialog.addEventListener('click',e=>{
-  if(e.target!==dialog)return;
-  const r=dialog.getBoundingClientRect();
-  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+choices.onchange = () => show(Number(choices.value));
+select('.previous').onclick = () => step(-1);
+select('.next').onclick = () => step(1);
+select('.close').onclick = () => dialog.close();
+dialog.addEventListener('close', clearPlayer);
+dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
+  const r = dialog.getBoundingClientRect();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
 });
-dialog.addEventListener('keydown',event=>{
-  if(event.target.closest('video')||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+dialog.addEventListener('keydown', event => {
+  if (event.target.closest('video,select') || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
   event.preventDefault();
-  const len=project.items.length;
-  show((index+(event.key==='ArrowRight'?1:-1)+len)%len);
-  choices.children[index].focus();
+  const direction = event.key === 'ArrowRight' ? 1 : -1;
+  if (stage.contains(event.target) || caption.contains(event.target)) select(direction === 1 ? '.next' : '.previous').focus();
+  step(direction);
 });
