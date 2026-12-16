@@ -128,6 +128,23 @@ article { grid-template-columns: 30% 1fr; gap: clamp(22px,3vw,34px); }
 article:last-child,.paper:last-child { padding-bottom: 3px; }
 #journalism h3 { margin: 0 0 5px; line-height: 1.3; text-wrap: balance; }
 #journalism p + p { margin-top: 6px; }
+.tech-links { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 10px; }
+.tech-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: min(100%, 240px);
+}
+.tech-photos button {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 19 / 12;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.tech-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tech-photos button:hover { box-shadow: 0 0 0 2px var(--link); }
 .outlet-logo {
   display: block;
   width: 68px;
@@ -519,7 +536,7 @@ body:has(dialog[open]) { overflow: hidden; }
     <a href="#publications">Publications</a>
     <a href="#projects">Projects</a>
     <a href="#journalism">Journalism</a>
-    <a class="cv" href="assets/Andrei-Russel-Ismael-CV.pdf" target="_blank" rel="noopener">CV</a>
+    <a class="cv" href="assets/gs_ismael_russel_CV_pso.pdf" target="_blank" rel="noopener">CV</a>
   </nav>
 </header>
 <main>
@@ -536,7 +553,7 @@ body:has(dialog[open]) { overflow: hidden; }
         <p>I also worked on adaptive drug delivery devices with Prof. <a href="https://www.l4te.org/" style="color: white;">Giovanni Traverso</a> at Harvard Medical School and MIT, where I was a Visiting Undergraduate Student Researcher.</p>
       </div>
       <div class="links">
-        <a class="cv" href="assets/Andrei-Russel-Ismael-CV.pdf" target="_blank" rel="noopener">CV</a>
+        <a class="cv" href="assets/gs_ismael_russel_CV_pso.pdf" target="_blank" rel="noopener">CV</a>
         <a href="https://scholar.google.com/citations?user=89ImINIAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
       </div>
     </div>
@@ -545,13 +562,13 @@ body:has(dialog[open]) { overflow: hidden; }
   <section id="publications" aria-labelledby="pub">
     <div class="titlebar"><h2 id="pub">Publications</h2></div>
     <div class="paper">
-      <p class="meta">Manuscript Under Review</p>
+      <p class="meta">Manuscript Under Review at <em>Nature Communications</em></p>
       <h3>A <em>Serpentes</em>-inspired adaptive needle for stress-minimized delivery of complex therapeutics</h3>
       <p>Y.-G. Park, J. S. Lee, Z. Kang, … <strong>A. R. Ismael</strong>, et al.</p>
       <a class="project-link" href="#needle" aria-label="View project — Adaptive needles for cell delivery">View project <span aria-hidden="true">↓</span></a>
     </div>
     <div class="paper">
-      <p class="meta">Nature <span>·</span> 2025</p>
+      <p class="meta"><em>Nature</em> <span>·</span> 2025</p>
       <h3><a href="https://doi.org/10.1038/s41586-025-09304-4" target="_blank" rel="noopener">Mechanical underwater adhesive devices for soft substrates</a></h3>
       <p>Z. Kang, J. A. Gomez, A. M. Ross, … <strong>A. R. Ismael</strong>, et al.</p>
       <a class="project-link" href="#adhesion" aria-label="View project — Underwater adhesion on soft tissue">View project <span aria-hidden="true">↓</span></a>
@@ -591,19 +608,19 @@ body:has(dialog[open]) { overflow: hidden; }
       <ol class="gallery-items" hidden>
         <li data-key="setup" data-label="Setup photo"
             data-file="assets/electrodes.jpg">
-          Reference and recording electrodes in an ex vivo preparation of rat duodenum.
+          Reference and recording needle electrodes in an <em>ex vivo</em> preparation of rat duodenum.
         </li>
         <li data-key="recording" data-label="Recording setup"
             data-file="assets/Electrophysiology Recording.mp4">
-          A closer view of the tissue and electrodes during electrophysiology recording. Probe is inside the distal colon.
+          Close-up view of the tissue and electrodes during electrophysiology recording, with peristalsis. Probe is inside the distal colon.
         </li>
         <li data-key="expansion" data-label="Ex vivo expansion"
             data-file="assets/Ex vivo auxetic design expansion.mp4">
-          The auxetic device expands during an <em>ex vivo</em> test in swine tissue.
+          The auxetic device expands during an <em>ex vivo</em> test in dead swine tissue for preliminary testing. Device was first crimped by water-soluble ties.
         </li>
         <li data-key="full-test" data-label="Full probe test (FEA)"
             data-file="assets/Full probe testing fea.mp4">
-          FEA of the full probe test using "rounded bumps."
+          FEA of the full probe test using "rounded bumps" as an example.
         </li>
         <li data-key="designs" data-label="All probe designs (FEA)"
             data-template="probe-plots">
@@ -892,19 +909,19 @@ body:has(dialog[open]) { overflow: hidden; }
       <ol class="gallery-items" hidden>
         <li data-key="setup" data-label="Full setup"
             data-file="assets/apparatus.mp4">
-          A motor advances the plunger of a syringe mounted above a collection vial.
+          Motor pushes syringe plunger down. It is mounted above a collection vial.
         </li>
         <li data-key="closeup" data-label="Close-up"
             data-file="assets/syringe.mp4">
-          A closer look at the syringe grip and plunger during a test.
+          Closer look at the syringe grip and plunger during a test.
         </li>
         <li data-key="stand" data-label="Test stand"
             data-file="assets/test-stand.jpg">
-          Still from the benchtop test showing the motor, syringe and collection vial.
+          Still from the benchtop test showing the motor, syringe, and the collection vial.
         </li>
         <li data-key="casings" data-label="Casing designs"
             data-template="casings">
-          Compare the grip and the 2 views of the stepper motor housing. Select a view to see the full image.
+          Compare the grip and the 2 views of the stepper motor housing.
         </li>
       </ol>
       <template id="casings">
@@ -955,7 +972,7 @@ body:has(dialog[open]) { overflow: hidden; }
       <ol class="gallery-items" hidden>
         <li data-key="poster" data-label="SURE 2022 · Pediatric cardiac stent"
             data-file="assets/SURE 2022 Poster.jpeg">
-          Development of a Metallic Biocompatible Pediatric Cardiac Stent. A. R. Ismael, M. Lawal, H. Valtchanov and R. Mongrain, McGill University.
+          <em>Development of a Metallic Biocompatible Pediatric Cardiac Stent</em>. <strong>A. R. Ismael</strong>, M. Lawal, H. Valtchanov and R. Mongrain, McGill University.
         </li>
       </ol>
     </article>
@@ -971,7 +988,7 @@ body:has(dialog[open]) { overflow: hidden; }
       </div>
       <div>
         <p><strong>Science Editor &amp; Writer, News Writer</strong></p>
-        <p>I led a team of writers who explained McGill research to a general audience and made a feature about academia's "Publish or Perish" miindset. Afterwards, I covered student politics and McGill political decisions.</p>
+        <p>I led a team of writers who explained McGill research to a general audience and made a feature about academia's "Publish or Perish" mindset. Afterwards, I covered student politics and McGill political decisions.</p>
         <p>No link, as <em>The Tribune</em> website is undergoing maintenance.</p>
       </div>
     </article>
@@ -984,7 +1001,21 @@ body:has(dialog[open]) { overflow: hidden; }
       <div>
         <p><strong>News Editor &amp; Writer, Science Writer, Arts Writer</strong></p>
         <p>I led coverage of student politics and activism at MIT, interviewed President Sally Kornbluth about Institute decisions, and profiled the scientific endeavours being done at MIT.</p>
-        <div class="links"><a href="https://thetech.com/authors/russel-ismael" target="_blank" rel="noopener">Read my articles in <em>The Tech</em></a></div>
+        <div class="links tech-links">
+          <a href="https://thetech.com/authors/russel-ismael" target="_blank" rel="noopener">Read my articles in <em>The Tech</em></a>
+          <!-- THE TECH PHOTOS. Edit each image's alt text to change its pop-up caption. -->
+          <div class="tech-photos" role="group" aria-label="Photos from The Tech">
+            <button type="button" aria-haspopup="dialog">
+              <img loading="lazy" src="assets/MIT%20Edgerton%20Showcase.jpg" style="object-position: 28% center" alt="MIT Edgerton Showcase 2024">
+            </button>
+            <button type="button" aria-haspopup="dialog">
+              <img loading="lazy" src="assets/MIT.nano%20picture.jpg" style="object-position: 39% center" alt="MIT.nano Tour">
+            </button>
+            <button type="button" aria-haspopup="dialog">
+              <img loading="lazy" src="assets/MIT%20Sally%20Kornbluth%20Interview.jpg" style="object-position: center 54%" alt="Interview with MIT President Sally Kornbluth">
+            </button>
+          </div>
+        </div>
       </div>
     </article>
     <article>
@@ -1047,7 +1078,7 @@ document.querySelectorAll('#projects article').forEach(article => {
     label: slide.dataset.label,
     file: slide.dataset.file,
     template: slide.dataset.template,
-    caption: slide.textContent.trim()
+    caption: slide
   }));
   projects[article.id] = { items };
 });
@@ -1062,15 +1093,30 @@ function setZoom(expanded) {
   zoom.style.width = expanded ? Math.max(viewport.clientWidth * 2, previewImage.naturalWidth) + 'px' : '';
 }
 
+// Keep inline formatting from gallery captions and treat photo alt text as plain text.
+function renderCaption(target, source) {
+  if (typeof source === 'string') {
+    target.textContent = source;
+  } else {
+    const copy = source.cloneNode(true);
+    target.replaceChildren(...copy.childNodes);
+  }
+}
+
 function enlarge(file, label, description, poster = false) {
   select('#preview-title').textContent = label;
-  select('#preview-caption').textContent = description;
+  renderCaption(select('#preview-caption'), description);
   preview.classList.toggle('poster', poster);
   setZoom(false);
   previewImage.src = file;
   preview.showModal();
   viewport.scrollTo(0, 0);
 }
+
+document.querySelectorAll('.tech-photos button').forEach(button => {
+  const photo = button.querySelector('img');
+  button.onclick = () => enlarge(photo.getAttribute('src'), 'The Tech', photo.alt);
+});
 
 select('#preview-close').onclick = () => preview.close();
 zoom.onclick = event => {
@@ -1124,7 +1170,7 @@ function showMedia(item) {
     still.setAttribute('aria-label', 'Enlarge ' + item.label);
     const image = document.createElement('img');
     image.src = item.file;
-    image.alt = item.caption;
+    image.alt = item.caption.textContent.trim();
     still.append(image);
     still.onclick = () => enlarge(item.file, item.label, item.caption);
     stage.append(still);
@@ -1149,7 +1195,7 @@ function show(n) {
   const item = project.items[n];
   choices.value = String(n);
   select('.count').textContent = (n + 1) + ' / ' + project.items.length;
-  caption.textContent = item.caption;
+  renderCaption(caption, item.caption);
   if (item.template) showComparison(item);
   else showMedia(item);
   stage.scrollTop = 0;
